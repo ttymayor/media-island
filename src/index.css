@@ -1,0 +1,55 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    background: transparent;
+    overflow: hidden;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+}
+
+@layer components {
+  .island-pill {
+    background: rgba(10, 10, 10, 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 40px;
+  }
+
+  .progress-track {
+    background: rgba(255, 255, 255, 0.12);
+    border-radius: 9999px;
+    height: 3px;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .progress-fill {
+    background: rgba(255, 255, 255, 0.85);
+    border-radius: 9999px;
+    height: 100%;
+    transition: width 0.1s linear;
+    pointer-events: none;
+  }
+
+  .lyric-line {
+    transition: color 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .lyric-line.active {
+    color: #ffffff;
+    transform: scale(1.04);
+    opacity: 1;
+  }
+
+  .lyric-line.inactive {
+    color: rgba(255, 255, 255, 0.35);
+    opacity: 0.7;
+  }
+}
